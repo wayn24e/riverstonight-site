@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rivers Tonight</title>
+<meta name="description" content="Privacy and support for Rivers Tonight, the offline evening planner for Rivers Casino Pittsburgh. Your night stays on your phone.">
+<meta name="theme-color" content="#000310">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000310'/%3E%3Cpath d='M-2 16 C18 4 40 22 66 10' fill='none' stroke='%23F2C35C' stroke-width='2'/%3E%3Cpath d='M-2 52 C20 40 42 58 66 46' fill='none' stroke='%235AA5FF' stroke-width='1.5'/%3E%3Cpath d='M32 12V52' stroke='%23F2C35C' stroke-width='2'/%3E%3Ccircle cx='32' cy='18' r='5.5' fill='%23000310' stroke='%23F2C35C' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23F2C35C' stroke='%235AA5FF' stroke-width='1'/%3E%3Ccircle cx='32' cy='46' r='5.5' fill='%23000310' stroke='%23F2C35C' stroke-width='2.5'/%3E%3C/svg%3E">
+<!-- No web fonts, no analytics, no third-party requests: the page keeps the app's promise. -->
+<style>
+  :root {
+    --ink: #000310; --night: #040A1E; --panel: #0A1533; --panel-high: #12204A; --seam: #23315E;
+    --glow: #FBF4E6; --mist: #C5CCDB; --dusk: #8F9AB4;
+    --gold-light: #FFE6A8; --gold: #F2C35C; --gold-deep: #B37A1F;
+    --blue: #5AA5FF; --blue-deep: #1F55E0; --magenta: #FF5CC8; --ember: #FF7A63;
+    --gold-fill: linear-gradient(180deg, var(--gold-light), var(--gold) 45%, var(--gold-deep) 80%, var(--gold));
+    --chrome: linear-gradient(180deg, #FFFFFF, #C9CFDA 45%, #7C8598 55%, #E8ECF3);
+    --wide: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --gutter: 16px;
+    --radius: 16px;
+  }
+  @media (min-width: 640px) { :root { --gutter: 32px; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background-color: var(--ink); color: var(--mist); font: 17px/1.6 var(--sans); overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -8%, rgba(31,85,224,.28), transparent 70%),
+      radial-gradient(ellipse 60% 30% at 85% 0%, rgba(242,195,92,.18), transparent 70%),
+      radial-gradient(ellipse 70% 30% at 10% 100%, rgba(242,195,92,.10), transparent 70%);
+    background-attachment: fixed; }
+  a { color: var(--gold-light); text-underline-offset: 3px; text-decoration-color: rgba(242,195,92,.5); }
+  a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; flex-wrap: wrap; }
+  .brand { font: 600 12px/1 var(--wide); letter-spacing: .34em; color: var(--gold); text-decoration: none; text-transform: uppercase; }
+  nav .links a { color: var(--mist); text-decoration: none; margin-left: 18px; font: 600 12px/1 var(--wide); letter-spacing: .22em; text-transform: uppercase; }
+  nav .links a:hover { color: var(--gold-light); }
+
+  /* The wordmark lockup, after the splash: chrome RIVERS, a gold-ruled caption, gold TONIGHT with a thin magenta edge. */
+  .lockup { margin: 36px auto 8px; text-align: center; }
+  .rivers { margin: 0; font: 500 clamp(28px, 8vw, 46px)/1.1 var(--wide); letter-spacing: .42em; padding-left: .42em;
+    background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-stretch: expanded; }
+  .ruled { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0;
+    font: 600 11px/1 var(--wide); letter-spacing: .32em; color: var(--gold); text-transform: uppercase; }
+  .ruled::before, .ruled::after { content: ""; flex: 0 1 90px; height: 1px; }
+  .ruled::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+  .ruled::after { background: linear-gradient(270deg, transparent, var(--gold)); }
+  h1 { margin: 0; font: 300 clamp(44px, 14vw, 92px)/1 var(--wide); letter-spacing: .16em; padding-left: .16em; font-stretch: expanded;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold) 50%, var(--gold-deep)); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 .6px var(--magenta)) drop-shadow(0 0 1px var(--magenta)) drop-shadow(0 0 10px rgba(255,92,200,.35)); }
+  .lede { text-align: center; max-width: 56ch; margin: 26px auto 8px; font-size: 19px; color: var(--mist); }
+
+  .spine { position: relative; margin: 44px 0; padding-left: 44px; }
+  .spine::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px;
+    background: linear-gradient(var(--gold-deep), var(--gold-light), var(--gold), var(--gold-deep)); box-shadow: 0 0 10px rgba(242,195,92,.55); }
+  .stop { position: relative; margin-bottom: 22px; padding: 18px 20px; border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(18,32,74,.94), rgba(10,21,51,.94) 50%, rgba(4,10,30,.96));
+    border: 1px solid rgba(242,195,92,.55); box-shadow: inset 0 1px 12px rgba(242,195,92,.14); }
+  .stop::before { content: ""; position: absolute; left: -38px; top: 20px; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ink); border: 2.5px solid var(--gold); box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(90,165,255,.7), 0 0 12px rgba(242,195,92,.7); }
+  .stop.lit::before { background: var(--gold-fill); }
+  .stop.b { --c: var(--blue); }
+  .kicker { font: 600 11px/1 var(--wide); letter-spacing: .3em; color: var(--c, var(--gold)); text-transform: uppercase; }
+  h2 { margin: 8px 0 8px; font: 600 26px/1.15 var(--sans); color: var(--glow); letter-spacing: .005em; }
+  p { margin: 0 0 10px; } ul { margin: 0; padding-left: 20px; } li { margin: 4px 0; } li::marker { color: var(--gold); }
+  .help { margin-top: 10px; display: inline-block; padding: 13px 20px; border-radius: 14px; background: var(--gold-fill); color: var(--ink);
+    font: 700 13px/1 var(--wide); text-decoration: none; letter-spacing: .2em; box-shadow: 0 0 18px rgba(242,195,92,.45); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  footer { border-top: 1px solid rgba(242,195,92,.3); margin-top: 40px; padding: 22px 0 40px; font: 13px/1.6 var(--mono); color: var(--dusk); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">Rivers Tonight</a>
+    <div class="links"><a href="#privacy">Privacy</a><a href="#support">Support</a></div>
+  </nav>
+
+  <header class="lockup">
+    <p class="rivers" aria-hidden="true">RIVERS</p>
+    <div class="ruled" aria-hidden="true">Casino · Pittsburgh</div>
+    <h1><span class="sr">Rivers </span>TONIGHT</h1>
+  </header>
+  <p class="lede">Your evening at Rivers Casino Pittsburgh as a timeline of gold light you build and time yourself: arrive, dine, play, catch a show, nightcap. All offline, all on your iPhone.</p>
+
+  <main class="spine">
+    <section class="stop lit">
+      <span class="kicker">The app</span>
+      <h2>A night, stop by stop</h2>
+      <p>Pick a starter night or build your own, add stops from a catalog of what the casino offers, retime and reorder them, and tick them off as you go. Play stops carry a time and money budget with a session timer and a gentle nudge when you reach your limit.</p>
+    </section>
+
+    <section class="stop b" id="privacy">
+      <span class="kicker">Privacy</span>
+      <h2>Your night stays on your phone</h2>
+      <ul>
+        <li>No account, no sign-in, no ads, no analytics, no tracking, no third-party code.</li>
+        <li>The app makes no network requests. What you plan is stored only on your device and is removed when you delete the app or tap "Start over".</li>
+        <li>The only links out are Apple Maps, for directions, and the 1-800-GAMBLER phone line, both opened in Apple's own apps when you tap them.</li>
+        <li>App Store privacy label: Data Not Collected.</li>
+      </ul>
+    </section>
+
+    <section class="stop" id="support">
+      <span class="kicker">Support</span>
+      <h2>Questions or feedback</h2>
+      <p>Email <a href="mailto:support@example.com">support@example.com</a>. For hours, reservations and anything about your visit, please contact Rivers Casino Pittsburgh directly; details in the app are general.</p>
+    </section>
+
+    <section class="stop">
+      <span class="kicker">Play it smart</span>
+      <h2>Help is one call away</h2>
+      <p>If gambling has stopped being fun, free and confidential help is available 24 hours a day. Pennsylvania also offers a voluntary self-exclusion program through the Pennsylvania Gaming Control Board. You must be 21 or older to gamble in Pennsylvania.</p>
+      <a class="help" href="tel:18004262537">CALL 1-800-GAMBLER</a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Example Publisher LLC. Rivers Tonight is an evening planner; it takes no wagers and contains no casino games. "Rivers Casino" is used with the property's authorization.
+  </footer>
+</div>
+</body>
+</html>
